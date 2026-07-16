@@ -4,7 +4,7 @@
   --bg: #fff;
   --border: #e5e4e7;
   --code-bg: #f4f3ec;
-  --accent: hwb(215 0% 25%);
+  --accent: hwb(205 0% 25%);
   --accent-bg: rgba(170, 59, 255, 0.1);
   --accent-border: hwb(215 0% 0% 0.5);
   --social-bg: rgba(244, 243, 236, 0.5);
@@ -31,7 +31,7 @@
 }
 
 #root {
-  width: 1200px;
+  width: 1400px;
   max-width: 100%;
   margin: 0 auto;
   text-align: center;
@@ -40,6 +40,11 @@
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+}
+
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
 }
 
 body {

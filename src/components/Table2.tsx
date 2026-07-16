@@ -18,7 +18,6 @@ export function Table2({ n1, treatment } : Table2Props) {
       overflow: 'hidden',
       alignItems: 'center', 
       justifyContent: 'center',
-      marginLeft: 'auto',
       marginRight: 'auto'
     },
     column: {
@@ -38,23 +37,35 @@ export function Table2({ n1, treatment } : Table2Props) {
       border: '1px solid #ddd',
     },
   } as const
-  type column = {n1: number, payoff: number}
+  type column = {n2: number, payoff: number}
   const tableData: column[] = []
-  for(const i of Array(n).keys()) {
-    const n1 = i+1
+  for(const i of Array(n-n1).keys()) {
     const w1 = n1/n
-    const payoff = w1 > lambda*RL/D ? lambda*RL/w1 : D 
-    tableData.push({n1, payoff})
+    const n2 = i+1
+    const w2 = n2/n
+    if (w1 > lambda*RL/D) {
+      tableData.push({n2, payoff: 0})
+      continue
+    }
+    if (w1 + w2 > lambda*RL/D) {
+      tableData.push({n2, payoff: (lambda*RL - w1*D) / w2})
+      continue
+    }
+    tableData.push({n2, payoff: D})
   }
   return (
     <div style={styles.table}>
       <div style={{...styles.column, ...styles.headerColumn}}>
+        
           <div style={{...styles.cell, textAlign: 'right'}}>Stage 1 Withdrawals:</div>
+          <div style={{...styles.cell, textAlign: 'right'}}>Stage 2 Withdrawals:</div>
           <div style={{...styles.cell, textAlign: 'right'}}>Your Payoff:</div>
       </div>
       {tableData.map((column) => (
-        <div key={column.n1} style={styles.column}>
-          <div style={styles.cell}>{column.n1}</div>
+        <div key={column.n2} style={styles.column}>
+          
+          <div style={styles.cell}>{n1}</div>
+          <div style={styles.cell}>{column.n2}</div>
           <div style={styles.cell}>{column.payoff.toFixed(2)}</div>
         </div>
       ))}

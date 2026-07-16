@@ -17,7 +17,6 @@ export function Table1({ treatment } : Table1Props) {
       overflow: 'hidden',
       alignItems: 'center', 
       justifyContent: 'center',
-      marginLeft: 'auto',
       marginRight: 'auto'
     },
     column: {
