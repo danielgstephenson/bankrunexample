@@ -78,16 +78,3 @@ h2 {
 p {
   margin: 0;
 }
-
-.top-bar {
-  /* Fix the bar to the top */
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  
-  display: flex;
-  gap: 10px;
-  padding: 10px;
-  background: #f4f4f4;
-  border-bottom: 1px solid #ddd;
-}
